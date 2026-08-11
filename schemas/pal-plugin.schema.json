@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pal.example/schemas/pal-plugin.schema.json",
+  "title": "PAL Plugin Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "version", "publisher", "runtime", "auth", "permissions", "tools"],
+  "properties": {
+    "schemaVersion": { "const": "pal.plugin/v1" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "version": { "type": "string", "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:[-+][0-9A-Za-z.-]+)?$" },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "timeoutMs"],
+      "properties": {
+        "type": { "enum": ["http", "pal-hosted"] },
+        "baseUrl": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "entrypoint": { "type": "string" },
+        "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 30000 },
+        "responseSizeLimitBytes": { "type": "integer", "minimum": 1, "maximum": 1048576 }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "scopes"],
+      "properties": {
+        "type": { "enum": ["none", "apiKey", "oauth2", "serviceAccount"] },
+        "scopes": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*\\.[a-z][a-z0-9.-]*$" }, "uniqueItems": true }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capabilities", "network"],
+      "properties": {
+        "capabilities": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*\\.[a-z][a-z0-9.-]*$" }, "uniqueItems": true },
+        "network": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9.-]+$" }, "uniqueItems": true }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "contractVersion", "description", "effect", "inputSchema", "outputSchema", "requiredScopes", "requiredCapabilities", "confirmation", "idempotency", "audit", "network", "timeoutMs", "responseSizeLimitBytes", "dataSensitivity"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "contractVersion": { "type": "integer", "minimum": 1 },
+          "description": { "type": "string", "minLength": 10 },
+          "effect": { "enum": ["read", "write", "destructive", "privileged"] },
+          "externalSideEffect": { "type": "boolean" },
+          "inputSchema": { "type": "object" },
+          "outputSchema": { "type": "object" },
+          "requiredScopes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "requiredCapabilities": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "confirmation": { "enum": ["none", "policy", "required"] },
+          "idempotency": { "enum": ["none", "supported", "required"] },
+          "audit": { "enum": ["standard", "required"] },
+          "network": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 30000 },
+          "responseSizeLimitBytes": { "type": "integer", "minimum": 1, "maximum": 1048576 },
+          "dataSensitivity": { "enum": ["public", "internal", "confidential", "restricted"] },
+          "deprecated": { "type": "object" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "runtime": { "properties": { "type": { "const": "http" } } } } },
+      "then": { "properties": { "runtime": { "required": ["baseUrl"] } } }
+    },
+    {
+      "if": { "properties": { "runtime": { "properties": { "type": { "const": "pal-hosted" } } } } },
+      "then": { "properties": { "runtime": { "required": ["entrypoint"] } } }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "pal-plugin-sdk-design",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node packages/sdk/cli.mjs validate examples/acme-crm/pal.plugin.json",
+    "diff": "node packages/sdk/cli.mjs diff examples/acme-crm/pal.plugin.json examples/acme-crm/pal.plugin.next.json",
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}

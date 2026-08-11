@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MindPal Plugin SDK Console</title>
+    <link rel="icon" href="https://mindpal.space/logo/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="product-brand"><img class="mindpal-logo" src="https://mindpal.space/logo/logo.png" alt="MindPal"><span class="brand-copy"><strong>MindPal</strong><em>Plugin SDK Console</em></span></div>
+        <div class="top-actions"><a href="#runner">Run demo</a><a href="docs/pal-ui-grounding.md">UI grounding</a><span class="status proposed">PROPOSED PAL EXTENSION</span></div>
+      </header>
+      <div class="shell">
+      <aside class="nav" aria-label="Sections">
+        <div class="nav-title">Developer Console</div>
+        <a href="#overview">Overview</a>
+        <a href="#plugin">Plugin</a>
+        <a href="#runner">Tool Runner</a>
+        <a href="#permissions">Permissions</a>
+        <a href="#auth">Auth</a>
+        <a href="#sandbox">Sandbox</a>
+        <a href="#versions">Versions</a>
+        <a href="#developer">Developer</a>
+        <a href="#security">Security</a>
+        <a href="#audit">Audit</a>
+        <a href="#docs">Docs</a>
+      </aside>
+
+      <main>
+        <section id="overview" class="section intro">
+          <div class="section-head hero-head">
+            <div>
+              <h1>PAL Tool / Plugin SDK</h1>
+              <p class="lead">A reviewer console for a proposed PAL extension platform: contracts, policy checks, auth boundaries, sandbox models, version diffs, and audit behavior.</p>
+              <div class="hero-actions">
+                <a class="primary-action" href="#runner">Run deterministic invocation</a>
+                <a class="secondary-action" href="#docs">Inspect docs</a>
+              </div>
+            </div>
+            <span class="status implemented">IMPLEMENTED LOCALLY</span>
+          </div>
+          <div class="mindpal-preview" aria-label="MindPal-style plugin workflow preview">
+            <div class="preview-copy">
+              <strong>Build and orchestrate trusted AI tool workflows</strong>
+              <span>Schema validation, least-privilege consent, auth scope checks, human confirmation, and redacted audit output in one review path.</span>
+            </div>
+            <div class="preview-steps">
+              <span>Manifest</span>
+              <span>Policy</span>
+              <span>Auth</span>
+              <span>Audit</span>
+            </div>
+          </div>
+          <div class="status-grid">
+            <div><span class="status verified">VERIFIED PAL</span><strong>MindPal MCP tools</strong><p>Public MindPal pages describe agent workflows and MCP tool connectivity by server URL.</p></div>
+            <div><span class="status implemented">IMPLEMENTED</span><strong>SDK simulator</strong><p>Manifest validation, capability checks, auth scope checks, confirmation, redaction, and version diff run locally.</p></div>
+            <div><span class="status simulated">SIMULATED</span><strong>Tool execution</strong><p>Acme CRM responses are deterministic fixtures. No real OAuth or external CRM call is made.</p></div>
+            <div><span class="status proposed">PROPOSED</span><strong>PAL platform extensions</strong><p>Registry, signing, auth broker, hosted sandbox, version pinning, and re-consent are architecture proposals.</p></div>
+          </div>
+          <div class="overview-grid">
+            <div class="architecture" aria-label="Architecture flow">
+              <div class="arch-node">Third-party Developer</div>
+              <div class="arch-arrow">&darr;</div>
+              <div class="arch-node">PAL Plugin SDK</div>
+              <div class="arch-arrow">&darr;</div>
+              <div class="arch-node proposed-node">Plugin Registry</div>
+              <div class="arch-arrow">&darr;</div>
+              <div class="arch-node">Installation + Consent</div>
+              <div class="arch-arrow">&darr;</div>
+              <div class="control-plane">
+                <strong>Trusted PAL Control Plane</strong>
+                <span>Schema Validator</span><span>Policy Engine</span><span>Capability Engine</span><span>Auth Broker</span><span>Confirmation Gate</span><span>Audit</span>
+              </div>
+              <div class="arch-arrow">&darr;</div>
+              <div class="arch-node">Runtime / Egress Gateway</div>
+              <div class="arch-arrow">&darr;</div>
+              <div class="arch-node">External Plugin / API</div>
+            </div>
+            <div class="golden-path">
+              <h2>5-minute reviewer path</h2>
+              <a href="#plugin">Inspect the Acme CRM plugin</a>
+              <a href="#runner" data-run="lookup">Run customer_lookup successfully</a>
+              <a href="#runner" data-run="no-confirmation">Run ticket_create without confirmation</a>
+              <a href="#runner" data-run="missing-permission">Trigger a permission denial</a>
+              <a href="#runner" data-run="missing-scope">Trigger a missing OAuth scope</a>
+              <a href="#versions">Compare plugin v1.2.0 to v2.0.0</a>
+              <a href="#versions">Observe customers.delete requiring re-consent</a>
+              <a href="#security">Inspect trust boundaries</a>
+              <a href="#developer">Inspect developer workflow</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="plugin" class="section">
+          <div class="section-head">
+            <div><h2>Acme CRM Plugin</h2><p class="section-note">A compact sample that demonstrates read-only lookup and externally consequential ticket creation.</p></div>
+            <span class="status implemented">IMPLEMENTED SAMPLE</span>
+          </div>
+          <div id="plugin-summary" class="summary-grid"></div>
+          <div id="tools" class="tool-grid"></div>
+          <div class="explain-strip"><strong>Capability vs OAuth scope</strong><span>PAL capabilities authorize what an agent/workspace may do inside PAL. Provider OAuth scopes authorize what the credential may do at Acme. Both checks must pass.</span></div>
+          <details class="raw-block"><summary>View raw manifest</summary><pre id="manifest" class="code"></pre></details>
+        </section>
+
+        <section id="runner" class="section">
+          <div class="section-head"><div><h2>Tool Runner</h2><p class="section-note">The LLM may request a call; deterministic PAL policy decides whether it can execute.</p></div><span class="status implemented">TRUSTED PIPELINE</span></div>
+          <div class="runner">
+            <form id="runner-form" class="panel">
+              <p class="panel-title">Choose a deterministic scenario</p>
+              <label>Tool <select name="tool"><option value="customer_lookup">customer_lookup</option><option value="ticket_create">ticket_create</option></select></label>
+              <label>Scenario <select name="scenario"><option value="success">success</option><option value="invalid-input">invalid input</option><option value="missing-permission">missing permission</option><option value="missing-scope">missing auth scope</option><option value="denied-network">denied network target</option><option value="no-confirmation">write without confirmation</option><option value="invalid-output">invalid output</option><option value="timeout">timeout</option><option value="oversized">oversized response</option></select></label>
+              <label class="check"><input name="confirmed" type="checkbox" checked> Human confirmation approved</label>
+              <button type="submit">Run Invocation</button>
+            </form>
+            <div>
+              <div class="pipeline-legend"><span>PASS</span><span>DENY</span><span>REQUIRES ACTION</span></div>
+              <ol id="trace" class="trace"></ol>
+              <pre id="output" class="code"></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="permissions" class="section">
+          <div class="section-head"><div><h2>Permission Inspector</h2><p class="section-note">Tool execution checks the effective capability set, not only plugin declarations.</p></div><span class="status implemented">IMPLEMENTED CHECK</span></div>
+          <div class="intersection">
+            <div><strong>Declared</strong><span>customers.read<br>tickets.create</span></div><span class="operator">&cap;</span>
+            <div><strong>User Consent</strong><span>customers.read<br>tickets.create</span></div><span class="operator">&cap;</span>
+            <div><strong>Workspace Policy</strong><span>customers.read<br>tickets.create</span></div><span class="operator">&cap;</span>
+            <div><strong>Agent Permissions</strong><span>customers.read<br>tickets.create</span></div><span class="operator">=</span>
+            <div class="result"><strong>Effective Capabilities</strong><span id="effective"></span></div>
+          </div>
+        </section>
+
+        <section id="auth" class="section split">
+          <div><h2>Auth Boundary</h2><span class="status proposed">PROPOSED PLATFORM ARCHITECTURE</span><p>Credentials never enter LLM context. The local simulator enforces scopes; the broker/vault is architectural.</p></div>
+          <div class="boundary-flow">
+            <div><strong>LLM Context</strong><span>Tool: acme.customer_lookup<br>Schema: {...}<br>NO CREDENTIALS</span></div>
+            <span class="operator">&darr;</span>
+            <div class="trusted"><strong>Trusted PAL Auth Boundary</strong><span>Auth Broker<br>Secret Vault<br>OAuth refresh<br>Scope enforcement</span></div>
+            <span class="operator">&darr;</span>
+            <div><strong>External Request</strong><span>Authorization: [INJECTED OUTSIDE MODEL]</span></div>
+          </div>
+        </section>
+
+        <section id="sandbox" class="section">
+          <h2>Sandbox And Egress</h2>
+          <div class="runtime-grid">
+            <div class="runtime-card">
+              <header class="runtime-header">
+                <span class="status implemented">REMOTE HTTP PLUGIN</span>
+                <h3>Default practical runtime</h3>
+              </header>
+              <div class="limits"><span>HTTPS only</span><span>domain allowlist</span><span>DNS/IP validation</span><span>SSRF blocking</span><span>redirect policy</span><span>timeout</span><span>request/response validation</span><span>response-size limit</span><span>rate limiting + audit</span></div>
+            </div>
+            <div class="runtime-card">
+              <header class="runtime-header">
+                <span class="status proposed">PAL-HOSTED PLUGIN</span>
+                <h3>Proposed future runtime</h3>
+              </header>
+              <div class="limits"><span>WASM / microVM / isolated container</span><span>network denied by default</span><span>filesystem denied by default</span><span>process spawning denied</span><span>host environment denied</span><span>CPU quota</span><span>memory quota</span><span>wall-clock timeout</span><span>explicit capabilities only</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="versions" class="section">
+          <div class="section-head"><div><h2>Version Diff</h2><p class="section-note">New permissions pause upgrades. They are not silent SemVer updates.</p></div><button id="diff-btn" type="button">Compare 1.2.0 to 2.0.0</button></div>
+          <div class="upgrade-decision"><span>v1.2.0</span><strong>to</strong><span>v2.0.0</span><strong class="danger">UPGRADE PAUSED - RE-CONSENT REQUIRED</strong></div>
+          <div id="diff-cards" class="change-grid"></div>
+          <pre id="diff" class="code"></pre>
+        </section>
+
+        <section id="developer" class="section">
+          <h2>Developer Experience</h2>
+          <div class="workflow"><span>init</span><span>dev</span><span>validate</span><span>test</span><span>diff</span><span>publish</span></div>
+          <pre class="code">npm run validate
+npm test
+npm run diff
+
+Proposed PAL CLI:
+pal plugin init
+pal plugin dev
+pal plugin validate
+pal plugin test
+pal plugin diff
+pal plugin publish</pre>
+        </section>
+
+        <section id="security" class="section">
+          <h2>Security Model</h2>
+          <div class="trust-boundary">
+            <div><span class="status simulated">UNTRUSTED</span><ul><li>LLM output</li><li>plugin code</li><li>plugin responses</li><li>external APIs</li><li>third-party publisher</li></ul></div>
+            <div class="boundary-line">TRUST BOUNDARY</div>
+            <div><span class="status implemented">TRUSTED PAL CONTROL PLANE</span><ul><li>Schema Validator</li><li>Policy Engine</li><li>Capability Engine</li><li>Auth Broker</li><li>Confirmation Gate</li><li>Egress Gateway</li><li>Audit Service</li></ul></div>
+          </div>
+          <table>
+            <thead><tr><th>Threat</th><th>Control</th></tr></thead>
+            <tbody>
+              <tr><td>Prompt injection</td><td>Policy, capabilities, confirmation</td></tr>
+              <tr><td>Credential leakage</td><td>Auth broker, redaction, model boundary</td></tr>
+              <tr><td>SSRF</td><td>DNS/IP validation, private range blocks, redirect policy</td></tr>
+              <tr><td>Duplicate writes</td><td>Idempotency key per run and tool call</td></tr>
+              <tr><td>Permission escalation</td><td>Diff, paused upgrade, admin re-consent</td></tr>
+              <tr><td>Compromised release</td><td>Immutable version, hash, signature, revocation</td></tr>
+              <tr><td>Cross-workspace access</td><td>Workspace-scoped capability grants</td></tr>
+              <tr><td>Malformed plugin output</td><td>Output schema validation</td></tr>
+              <tr><td>Resource exhaustion</td><td>Timeout, response limit, proposed CPU/RAM quotas</td></tr>
+              <tr><td>Sensitive output leakage</td><td>Data sensitivity, redaction, audit policy</td></tr>
+              <tr><td>Silent breaking update</td><td>Version pinning and compatibility diff</td></tr>
+              <tr><td>Retry/network ambiguity</td><td>Idempotency keys for external writes</td></tr>
+            </tbody>
+          </table>
+          <h3>Error Model</h3>
+          <pre class="code">Implemented:
+SCHEMA_INVALID
+PERMISSION_DENIED
+AUTH_SCOPE_MISSING
+CONFIRMATION_REQUIRED
+NETWORK_DENIED
+IDEMPOTENCY_REQUIRED
+TIMEOUT
+RESPONSE_TOO_LARGE
+OUTPUT_INVALID
+
+Proposed contract codes:
+AUTH_REQUIRED
+RATE_LIMITED
+PLUGIN_UNAVAILABLE
+VERSION_INCOMPATIBLE</pre>
+        </section>
+
+        <section id="audit" class="section">
+          <div class="section-head"><div><h2>Audit Event</h2><p class="section-note">Audit output is generated from invocation results and intentionally redacts credential-bearing fields.</p></div><span class="status implemented">REDACTED</span></div>
+          <pre id="audit-log" class="code"></pre>
+        </section>
+
+        <section id="docs" class="section">
+          <h2>Repository Map</h2>
+          <div class="doc-list">
+            <a href="README.md"><strong>README</strong><span>Run commands and deliverable map.</span></a>
+            <a href="docs/sdk-design.md"><strong>SDK Design</strong><span>Tool contracts, validation, lifecycle.</span></a>
+            <a href="docs/pal-grounding.md"><strong>PAL Grounding</strong><span>Verified MindPal vs proposed extensions.</span></a>
+            <a href="docs/pal-ui-grounding.md"><strong>UI Grounding</strong><span>Product UI evidence and limitations.</span></a>
+            <a href="docs/security-model.md"><strong>Security Model</strong><span>Trust boundaries and threat controls.</span></a>
+            <a href="docs/reviewer-guide.md"><strong>Reviewer Guide</strong><span>3-5 minute inspection path.</span></a>
+            <a href="docs/error-model.md"><strong>Error Model</strong><span>Deterministic failure codes.</span></a>
+            <a href="schemas/pal-plugin.schema.json"><strong>Manifest Schema</strong><span>Machine-readable plugin contract.</span></a>
+          </div>
+        </section>
+      </main>
+      </div>
+      <div id="doc-viewer" class="doc-viewer-overlay" hidden>
+        <div class="doc-viewer-panel">
+          <header class="doc-viewer-header">
+            <h2 id="doc-viewer-title"></h2>
+            <button id="doc-viewer-close" type="button" aria-label="Close">&times;</button>
+          </header>
+          <div id="doc-viewer-content" class="doc-viewer-content"></div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

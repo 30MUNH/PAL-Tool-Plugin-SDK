@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "pal.plugin/v1",
+  "id": "com.acme.crm",
+  "name": "Acme CRM",
+  "version": "2.0.0",
+  "publisher": { "name": "Acme", "verified": false },
+  "runtime": { "type": "http", "baseUrl": "https://plugins.acme.example/pal", "timeoutMs": 10000, "responseSizeLimitBytes": 65536 },
+  "auth": { "type": "oauth2", "scopes": ["customers.read", "tickets.write", "customers.delete"] },
+  "permissions": { "capabilities": ["customers.read", "tickets.create", "customers.delete"], "network": ["api.acme.example"] },
+  "tools": [
+    {
+      "name": "customer_lookup",
+      "contractVersion": 1,
+      "description": "Find a customer by email address and return structured CRM fields.",
+      "effect": "read",
+      "externalSideEffect": false,
+      "inputSchema": { "type": "object", "additionalProperties": false, "required": ["email"], "properties": { "email": { "type": "string", "format": "email" } } },
+      "outputSchema": { "type": "object", "additionalProperties": false, "required": ["id", "email", "name", "plan", "status"], "properties": { "id": { "type": "string" }, "email": { "type": "string", "format": "email" }, "name": { "type": "string" }, "plan": { "type": "string" }, "status": { "type": "string", "enum": ["active", "trial", "past_due", "closed"] } } },
+      "requiredScopes": ["customers.read"],
+      "requiredCapabilities": ["customers.read"],
+      "confirmation": "none",
+      "idempotency": "none",
+      "audit": "standard",
+      "network": ["api.acme.example"],
+      "timeoutMs": 5000,
+      "responseSizeLimitBytes": 16384,
+      "dataSensitivity": "confidential"
+    },
+    {
+      "name": "customer_delete",
+      "contractVersion": 1,
+      "description": "Delete a customer record from Acme CRM.",
+      "effect": "destructive",
+      "externalSideEffect": true,
+      "inputSchema": { "type": "object", "additionalProperties": false, "required": ["customerId", "reason"], "properties": { "customerId": { "type": "string" }, "reason": { "type": "string" } } },
+      "outputSchema": { "type": "object", "additionalProperties": false, "required": ["deleted", "customerId"], "properties": { "deleted": { "type": "boolean" }, "customerId": { "type": "string" } } },
+      "requiredScopes": ["customers.delete"],
+      "requiredCapabilities": ["customers.delete"],
+      "confirmation": "required",
+      "idempotency": "required",
+      "audit": "required",
+      "network": ["api.acme.example"],
+      "timeoutMs": 10000,
+      "responseSizeLimitBytes": 16384,
+      "dataSensitivity": "restricted"
+    }
+  ]
+}
