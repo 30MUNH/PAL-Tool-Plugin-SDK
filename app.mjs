@@ -148,7 +148,7 @@ if (docViewer) {
 
       try {
         const text = await fetch(url).then((r) => {
-          if (!r.ok) throw new Error(r.statusText);
+          if (!r.ok) throw new Error(`${r.status} ${r.statusText || "Not Found"}`);
           return r.text();
         });
 
