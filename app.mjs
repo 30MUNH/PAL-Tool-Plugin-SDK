@@ -147,10 +147,12 @@ if (docViewer) {
       docViewer.hidden = false;
 
       try {
-        const text = await fetch(url).then((r) => {
-          if (!r.ok) throw new Error(`${r.status} ${r.statusText || "Not Found"}`);
-          return r.text();
-        });
+        let res = await fetch(url);
+        if (!res.ok && (url === "README.md" || url.endsWith("/README.md"))) {
+          res = await fetch("docs/readme.md");
+        }
+        if (!res.ok) throw new Error(`${res.status} ${res.statusText || "Not Found"}`);
+        const text = await res.text();
 
         if (url.endsWith(".json")) {
           docContent.innerHTML = `<pre>${escapeHtml(JSON.stringify(JSON.parse(text), null, 2))}</pre>`;
